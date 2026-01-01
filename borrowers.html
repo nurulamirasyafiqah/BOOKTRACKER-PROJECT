@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Book Tracker | Borrowers</title>
+  <link rel="icon" type="image/png" href="assets/img/logofavicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- BOOTSTRAP 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-sm navbar-custom">
+  <div class="container-fluid">
+    <b><a class="navbar-brand d-flex align-items-center" href="dashboard.html">
+      <img src="assets/img/logo2.png" alt="Logo" class="navbar-logo me-2">
+      BOOK TRACKER
+    </a></b>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mynavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+        <li class="nav-item">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="books.html">Books</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="borrowers.html">Borrowers</a>
+        </li>
+      </ul>
+      <form class="d-flex me-2 search-box">
+        <input class="form-control ps-5" type="text" placeholder="Search...">
+        <span class="search-icon" onclick="doSearch()">
+          <i class="fa fa-search"></i>
+        </span>
+      </form>
+      <button class="btn btn-logout btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- BORROWERS CONTENT -->
+<div class="borrowers-container container">
+  <h2 class="mb-4">Borrowers Records</h2>
+  
+  <!-- BORROWERS FILTER -->
+  <div class="mb-3 d-flex flex-wrap gap-3 align-items-center">
+    <div class="d-flex align-items-center">
+      <label for="borrowersStatusFilter" class="me-2 fw-bold">Status:</label>
+      <select id="borrowersStatusFilter" class="form-select w-auto">
+        <option value="all">All</option>
+        <option value="Borrowed">Borrowed</option>
+        <option value="Returned">Returned</option>
+        <option value="Overdue">Overdue</option>
+      </select>
+    </div>
+  </div>
+  
+  <!-- BORROWERS FILTER COUNT -->
+  <p id="filterCountBorrowers" class="fw-bold">Showing: 0 borrowers</p>
+
+  <!-- TABLE BORROWERS -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-borrowers align-middle text-center">
+      <thead>
+        <tr>
+          <th>Borrower ID</th>
+          <th>Name</th>
+          <th>Book Borrowed</th>
+          <th>Borrow Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BR001</td>
+          <td>Siti Sarah</td>
+          <td>Harry Potter and the Philosopher’s Stone</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR001" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR002</td>
+          <td>Nur Ain</td>
+          <td>Pride and Prejudice</td>
+          <td>10/8/2025</td>
+          <td>17/8/2025</td>
+          <td>17/8/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR002" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR003</td>
+          <td>Ainun Sailah</td>
+          <td>The Diary of a Young Girl</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR003" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR004</td>
+          <td>Nur Syafiqah</td>
+          <td>1984</td>
+          <td>1/9/2025</td>
+          <td>7/9/2025</td>
+          <td>7/9/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR004" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR005</td>
+          <td>Ika Farhana</td>
+          <td>The Origin of Species</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR005" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR006</td>
+          <td>Daniel Iman</td>
+          <td>The Wright Brothers</td>
+          <td>20/9/2025</td>
+          <td>27/9/2025</td>
+          <td>27/9/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR006" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR007</td>
+          <td>Nur Alia</td>
+          <td>Matilda</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR007" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR008</td>
+          <td>Nik Amirul</td>
+          <td>Falsafah Pendidikan Islam</td>
+          <td>5/10/2025</td>
+          <td>11/10/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-overdue"></i>Overdue</td>
+          <td>
+            <a href="profile.html?id=BR008" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR009</td>
+          <td>Siti Imanina</td>
+          <td>Sejarah Melayu</td>
+          <td>10/10/2025</td>
+          <td>17/10/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-overdue"></i>Overdue</td>
+          <td>
+            <a href="profile.html?id=BR009" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR010</td>
+          <td>Nur Fitri</td>
+          <td>Puteri Gunung Ledang</td>
+          <td>21/10/2025</td>
+          <td>28/10/2025</td>
+          <td>28/10/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR010" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR011</td>
+          <td>Qhairunnisa</td>
+          <td>Di Bawah Bayangan Pohon Delima</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR011" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR012</td>
+          <td>Nurul Amira</td>
+          <td>Pengantar Sosiologi</td>
+          <td>7/11/2025</td>
+          <td>14/11/2025</td>
+          <td>14/11/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR012" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR013</td>
+          <td>Siti Aisyah</td>
+          <td>Siri Teladan Kanak-kanak</td>
+          <td>25/12/2025</td>
+          <td>31/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-borrowed"></i>Borrowed</td>
+          <td>
+            <a href="profile.html?id=BR013" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR014</td>
+          <td>Aqil Imran</td>
+          <td>Rashid Rida Pengaruhnya di Malaysia</td>
+          <td>1/12/2025</td>
+          <td>8/12/2025</td>
+          <td>8/12/2025</td>
+          <td><i class="fa-solid fa-circle status-returned"></i>Returned</td>
+          <td>
+            <a href="profile.html?id=BR014" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>BR015</td>
+          <td>Alif Aiman</td>
+          <td>Kampung Boy</td>
+          <td>11/12/2025</td>
+          <td>18/12/2025</td>
+          <td>-</td>
+          <td><i class="fa-solid fa-circle status-overdue"></i>Overdue</td>
+          <td>
+            <a href="profile.html?id=BR015" class="btn btn-sm btn-view" data-bs-toggle="tooltip" data-bs-placement="top" title="View Borrower Profile"> 
+              <i class="fa fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <small> &copy; 2025 Book Tracker | IMS566. All Rights Reserved. </small><br>
+  <small> Developed by Nurul Amira Syafiqah and Nur Athirah </small>
+</footer>
+
+<!-- BOOTSTRAP 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- EXTERNAL JS -->
+<script src="assets/js/main.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/data.js"></script>
+
+<script>
+  const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+  const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+</script>
+
+</body>
+</html>

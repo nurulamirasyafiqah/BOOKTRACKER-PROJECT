@@ -1,0 +1,53 @@
+/* LIGHT MODE */
+:root {
+  --bg-color: #ffd1dc;
+  --navbar-bg: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  --navbar-text: #fff;
+  --footer-bg: #ffb6c1;
+  --footer-text: #fff;
+  --card-bg: #ffe4e1;
+  --card-text: #333;
+  --btn-bg: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  --btn-text: #fff;
+  --btn-hover-shadow: rgba(255, 0, 128, 0.4);
+  --theme-btn-bg: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  --theme-btn-text: #fff;
+  --badge-fiction: #a8c8ff;    
+  --badge-nonfiction: #d7b3ff;  
+  --badge-academic: #ffd9a8;    
+  --badge-children: #b8e6a8; 
+  --status-available: #7ed957;
+  --status-borrowed: #ff6b6b;
+  --status-returned: #a8c8ff;
+  --status-overdue: #ffd9a8;
+  --summary-card: rgba(0, 0, 0, 0.08);
+  --chart-bg: #ffe4e1;
+  --chart-text: #33334d;
+}
+
+/* DARK MODE */
+body.dark-mode {
+  --bg-color: #1e1e2f;
+  --navbar-bg: #2c2c3e;
+  --navbar-text: #f0f0f0;
+  --footer-bg: #2c2c3e;
+  --footer-text: #f0f0f0;
+  --card-bg: #33334d;
+  --card-text: #f0f0f0;
+  --btn-bg: rgba(255, 255, 255, 0.2); 
+  --btn-text: #fff;
+  --btn-hover-shadow: rgba(255, 0, 128, 0.4);
+  --theme-btn-bg: rgba(255, 255, 255, 0.2);
+  --theme-btn-text: #f0f0f0;
+  --badge-fiction: #3a5fff;      
+  --badge-nonfiction: #8a3fff;  
+  --badge-academic: #ff8c3a;   
+  --badge-children: #38b000; 
+  --status-available:#28a745;    
+  --status-borrowed: #dc3545;   
+  --status-returned: #3a5fff;
+  --status-overdue: #ff8c3a;  
+  --summary-card: rgba(255, 0, 128, 0.4);
+  --chart-bg: #33334d;
+  --chart-text: #ffe4e1;
+}
